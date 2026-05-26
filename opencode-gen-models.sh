@@ -81,10 +81,14 @@ echo "Models selected: $(echo "$SELECTED_IDS" | jq -r 'length') model(s)"
 
 # ── 4. filter models & strip unwanted fields ────────────────────────
 # Fields to remove: structured_output, knowledge, release_date, last_updated, open_weights
+# Output as an object keyed by model id instead of an array.
 RESULT=$(
   jq --arg p "$SELECTED_PROVIDER" --argjson ids "$SELECTED_IDS" '
-    [ .[$p].models[] | select(.id as $id | $ids | index($id)) ]
-    | map(del(.structured_output, .knowledge, .release_date, .last_updated, .open_weights))
+    .[$p].models
+    | to_entries
+    | map(select(.value.id as $id | $ids | index($id)))
+    | map(.value |= del(.structured_output, .knowledge, .release_date, .last_updated, .open_weights))
+    | from_entries
   ' "$TMP_JSON"
 )
 

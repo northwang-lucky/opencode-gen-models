@@ -73,8 +73,8 @@ models-20260525_180233789.json
 内容示例：
 
 ```json
-[
-  {
+{
+  "anthropic/claude-3.5-sonnet": {
     "id": "anthropic/claude-3.5-sonnet",
     "name": "Claude 3.5 Sonnet",
     "family": "claude-sonnet",
@@ -95,7 +95,7 @@ models-20260525_180233789.json
       "output": 15
     }
   }
-]
+}
 ```
 
 ---
